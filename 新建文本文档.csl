@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" default-locale="en-US" class="in-text" demote-non-dropping-particle="never">
+  <info>
+    <title>Harvard Fan Complete</title>
+    <id>http://www.zotero.org/styles/harvard-fan-complete</id>
+    <link href="http://www.zotero.org/styles/harvard-fan-complete" rel="self"/>
+    <author>
+      <name>ChatGPT</name>
+    </author>
+    <updated>2025-09-25T00:00:00+00:00</updated>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>Custom Harvard-style with full given names, comma separators, support for articles, books, chapters, conference papers.</summary>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/"/>
+  </info>
+
+  <!-- Citation -->
+  <citation>
+    <layout delimiter="; ">
+      <group delimiter=", ">
+        <names variable="author" delimiter=", ">
+          <name name-as-sort-order="family-given" initialize-with="" delimiter=", " and="text"/>
+        </names>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- Bibliography -->
+  <bibliography et-al-min="99" et-al-use-first="99" hanging-indent="false" line-spacing="1" entry-spacing="0">
+    <layout>
+      <!-- Authors -->
+      <names variable="author" delimiter=", ">
+        <name name-as-sort-order="family-given" initialize-with="" delimiter=", " and="text"/>
+      </names>
+      <!-- Year -->
+      <text value=", "/>
+      <date variable="issued">
+        <date-part name="year"/>
+      </date>
+      <text value=". "/>
+      
+      <!-- Title -->
+      <text variable="title" suffix=". " text-case="sentence"/>
+      
+      <!-- Choose type -->
+      <choose>
+        <!-- Journal Article -->
+        <if type="article-journal">
+          <group delimiter=", ">
+            <text variable="container-title" font-style="italic" form="short"/>
+            <text variable="volume"/>
+            <text variable="page"/>
+          </group>
+          <text value="."/>
+        </if>
+        
+        <!-- Book -->
+        <else-if type="book">
+          <group delimiter=", ">
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+          </group>
+          <text value="."/>
+        </else-if>
+        
+        <!-- Book Section -->
+        <else-if type="chapter">
+          <text value="In: "/>
+          <names variable="editor" delimiter=", ">
+            <name name-as-sort-order="family-given" initialize-with="" delimiter=", " and="text"/>
+          </names>
+          <text value=", "/>
+          <text variable="container-title" font-style="italic"/>
+          <text value=". "/>
+          <group delimiter=", ">
+            <text variable="publisher-place"/>
+            <text variable="publisher"/>
+            <text variable="page"/>
+          </group>
+          <text value="."/>
+        </else-if>
+        
+        <!-- Conference Paper -->
+        <else-if type="paper-conference">
+          <text variable="container-title" font-style="italic"/>
+          <text value=", "/>
+          <text variable="event-place"/>
+          <text value=", "/>
+          <text variable="page"/>
+          <text value="."/>
+        </else-if>
+        
+        <!-- Default fallback -->
+        <else>
+          <text variable="container-title" font-style="italic"/>
+          <text value="."/>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
